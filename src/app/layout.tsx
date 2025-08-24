@@ -29,6 +29,21 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Early theme init to avoid FOUC and ensure loaders render with correct theme */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(() => { try {
+              const KEY = 'ea.theme.v1';
+              const saved = localStorage.getItem(KEY);
+              const pref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+              const theme = saved === 'dark' || saved === 'light' ? saved : pref;
+              if (theme === 'dark') document.documentElement.classList.add('dark');
+              else document.documentElement.classList.remove('dark');
+            } catch(_) {} })();`,
+          }}
+        />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} bg-background text-foreground min-h-screen antialiased`}
       >
