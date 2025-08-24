@@ -22,25 +22,18 @@ export default function ProductsClient({
   products: Product[];
   categories: string[];
 }) {
-  // Draft vs applied filters to enable an explicit "Apply" interaction
-  const [draft, setDraft] = useState<Filters>({ q: "", category: "", sort: "" });
-  const [applied, setApplied] = useState<Filters>({ q: "", category: "", sort: "" });
+  // Apply filters immediately on change
+  const [filters, setFilters] = useState<Filters>({ q: "", category: "", sort: "" });
 
-  const onApply = () => setApplied(draft);
-  const onReset = () => {
-    const cleared: Filters = { q: "", category: "", sort: "" };
-    setDraft(cleared);
-    setApplied(cleared);
-  };
+  const onReset = () => setFilters({ q: "", category: "", sort: "" });
 
   const filtered = useMemo(() => {
-    const { q: qApplied, category: catApplied, sort: sortApplied } = applied;
-    const byText = (p: Product) =>
-      qApplied ? p.title.toLowerCase().includes(qApplied.toLowerCase()) : true;
-    const byCat = (p: Product) => (catApplied ? p.category === catApplied : true);
+    const { q, category, sort } = filters;
+    const byText = (p: Product) => (q ? p.title.toLowerCase().includes(q.toLowerCase()) : true);
+    const byCat = (p: Product) => (category ? p.category === category : true);
     const base = products.filter((p) => byText(p) && byCat(p));
-    return sortProducts(base, sortApplied);
-  }, [applied, products]);
+    return sortProducts(base, sort);
+  }, [filters, products]);
 
   const sortOptions = [
     { label: "Default", value: "" },
@@ -59,27 +52,24 @@ export default function ProductsClient({
           <Input
             name="q"
             placeholder="Search by title"
-            value={draft.q}
-            onChange={(e) => setDraft((s) => ({ ...s, q: e.target.value }))}
+            value={filters.q}
+            onChange={(e) => setFilters((s) => ({ ...s, q: e.target.value }))}
             className="col-span-2 sm:col-span-2"
           />
           <Select
             name="category"
-            value={draft.category}
-            onChange={(e) => setDraft((s) => ({ ...s, category: e.target.value }))}
+            value={filters.category}
+            onChange={(e) => setFilters((s) => ({ ...s, category: e.target.value }))}
             options={categoryOptions}
           />
           <Select
             name="sort"
-            value={draft.sort}
-            onChange={(e) => setDraft((s) => ({ ...s, sort: e.target.value as Filters["sort"] }))}
+            value={filters.sort}
+            onChange={(e) => setFilters((s) => ({ ...s, sort: e.target.value as Filters["sort"] }))}
             options={sortOptions}
           />
           <div className="col-span-2 flex gap-2 sm:col-span-1">
-            <Button type="button" onClick={onApply} className="w-full sm:w-auto">
-              Apply
-            </Button>
-            <Button type="button" variant="outline" onClick={onReset}>
+            <Button type="button" variant="outline" onClick={onReset} className="w-full">
               Reset
             </Button>
           </div>
