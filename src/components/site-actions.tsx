@@ -20,7 +20,7 @@ export function SiteActions() {
       >
         <span aria-hidden>🛒</span>
         {count > 0 && (
-          <span className="bg-foreground text-background absolute -top-1 -right-1 inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full px-1 text-[10px] font-semibold">
+          <span className="absolute -top-1 -right-1 inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-[var(--foreground)] px-1 text-[10px] font-semibold text-[var(--background)] shadow-sm">
             {count}
           </span>
         )}

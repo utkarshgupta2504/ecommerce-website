@@ -26,11 +26,11 @@ export function Button(
 ) {
   const { className = "", variant = "primary", ...rest } = props;
   const base =
-    "h-9 px-4 rounded-md text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed";
+    "h-9 px-4 rounded-md text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-[var(--background)] disabled:opacity-60 disabled:cursor-not-allowed";
   const styles =
     variant === "primary"
-      ? "bg-foreground text-background hover:opacity-90 focus:ring-foreground"
-      : "border border-default hover:bg-black/5 dark:hover:bg-white/10 focus:ring-foreground";
+      ? "bg-[var(--foreground)] text-[var(--background)] border border-default hover:opacity-90 focus:ring-[var(--foreground)] shadow-sm"
+      : "border border-default hover:bg-black/5 dark:hover:bg-white/10 focus:ring-[var(--foreground)]";
   return <button className={`${base} ${styles} ${className}`} {...rest} />;
 }
 
@@ -38,7 +38,7 @@ export function Input(props: React.InputHTMLAttributes<HTMLInputElement>) {
   const { className = "", ...rest } = props;
   return (
     <input
-      className={`border-default focus:ring-foreground h-9 w-full rounded-md border bg-transparent px-3 text-sm outline-none focus:ring-2 ${className}`}
+      className={`border-default h-9 w-full rounded-md border bg-transparent px-3 text-sm outline-none focus:ring-2 focus:ring-[var(--foreground)] focus:ring-offset-2 focus:ring-offset-[var(--background)] ${className}`}
       {...rest}
     />
   );
@@ -52,7 +52,7 @@ export function Select(
   const { className = "", options, ...rest } = props;
   return (
     <select
-      className={`border-default focus:ring-foreground h-9 rounded-md border bg-transparent px-3 text-sm outline-none focus:ring-2 ${className}`}
+      className={`border-default h-9 rounded-md border bg-transparent px-3 text-sm outline-none focus:ring-2 focus:ring-[var(--foreground)] focus:ring-offset-2 focus:ring-offset-[var(--background)] ${className}`}
       {...rest}
     >
       {options.map((o) => (
